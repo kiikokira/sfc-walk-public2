@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="慶應義塾大学 湘南藤沢キャンパスを実測系3D都市モデル・地形・航空写真で歩く一人称マップ">
+  <title>SFC WALK | First-person campus explorer</title>
+  <link rel="preconnect" href="https://cesium.com">
+  <link rel="preconnect" href="https://api.plateauview.mlit.go.jp">
+  <link rel="preconnect" href="https://tile.plateauview.mlit.go.jp">
+  <link rel="preconnect" href="https://cyberjapandata.gsi.go.jp">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="./src/styles.css">
+  <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+  <main id="app">
+    <div id="cesiumContainer" aria-label="SFC 3D campus map"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-kicker">KEIO UNIVERSITY · SHONAN FUJISAWA CAMPUS</span>
+        <strong>SFC WALK <small>v2.1</small></strong>
+        <span id="modeLabel" class="mode-label">3Dキャンパス俯瞰モード</span>
+      </div>
+      <nav class="top-actions" aria-label="Main controls">
+        <button id="homeBtn" class="ui-btn">全体表示</button>
+        <button id="mapBtn" class="ui-btn">構内図</button>
+        <button id="placesBtn" class="ui-btn">施設一覧</button>
+        <button id="walkBtn" class="ui-btn primary">一人称で歩く</button>
+        <button id="exitWalkBtn" class="ui-btn hidden">俯瞰に戻る</button>
+      </nav>
+    </header>
+
+    <section class="layer-panel glass" aria-label="3D data layers">
+      <div class="panel-heading">表示レイヤー</div>
+      <label class="switch-row"><input id="buildingsToggle" type="checkbox" checked><span>PLATEAU 3D建物</span><em id="buildingsState">未読込</em></label>
+      <label class="switch-row"><input id="terrainToggle" type="checkbox" checked><span>PLATEAU実測系地形</span><em id="terrainState">未読込</em></label>
+      <label class="switch-row"><input id="orthoToggle" type="checkbox"><span>PLATEAU航空写真 2023</span><em>任意</em></label>
+      <label class="switch-row"><input id="gsiToggle" type="checkbox" checked><span>地理院・全国写真</span><em>基本</em></label>
+      <button id="loadDataBtn" class="ui-btn wide">実データを読み込む</button>
+      <div class="tiny-note">3D建物は藤沢市2025年度PLATEAU。SFCはLOD1対象です。LOD2対象外。</div>
+    </section>
+
+    <aside class="location-card glass">
+      <div class="location-title">現在地</div>
+      <div id="locationText">SFCキャンパス付近</div>
+      <div id="coordinateText" class="coords">35.388013, 139.427274</div>
+      <div id="streamStatus" class="stream-status">地図データ待機中</div>
+    </aside>
+
+    <div id="crosshair" class="crosshair hidden"><i></i><b></b></div>
+
+    <div id="walkHud" class="walk-hud hidden">
+      <div class="walk-tip glass"><b>歩行操作</b><span>WASD：移動　Shift：速歩　マウス：視点</span><span>前方の3D建物を検出した場合は衝突を抑制します。</span></div>
+      <div id="desktopHint" class="desktop-hint">画面をクリックしてマウス視点を有効化（Escで解除）</div>
+      <div id="mobileControls" class="mobile-controls hidden">
+        <div id="joystick" class="joystick"><div id="stickKnob" class="stick-knob"></div></div>
+        <div id="lookZone" class="look-zone">ここをスワイプして見回す</div>
+      </div>
+    </div>
+
+    <div class="bottom-bar glass">
+      <div id="hintText">地図をドラッグして回転・ズーム。地面をタップすると、その地点から歩き始められます。</div>
+      <div class="bottom-right"><span class="data-dot"></span><span>PLATEAU / GSI / Keio public maps</span></div>
+    </div>
+
+    <div id="loading" class="loading-layer">
+      <div class="loading-card glass">
+        <div id="loadingSpinner" class="spinner"></div>
+        <strong id="loadingTitle">SFC WALKを準備しています</strong>
+        <span id="loadingMessage">CesiumJSと地図レイヤーを初期化しています。</span>
+        <button id="retryBtn" class="ui-btn hidden" type="button">再読み込み</button>
+      </div>
+    </div>
+
+    <div id="startOverlay" class="overlay">
+      <div class="start-card glass">
+        <div class="eyebrow">KEIO SFC · DIGITAL CAMPUS</div>
+        <h1>SFC WALK <span>Real-world 3D · First-person exploration</span></h1>
+        <p>慶應義塾大学 湘南藤沢キャンパス周辺を、藤沢市の3D都市モデル、PLATEAU地形タイル、航空写真で表示します。建物・地形は公開データに基づく地理座標上のモデルです。</p>
+        <div class="start-grid">
+          <div><b>3D建物</b><small>藤沢市2025年度 PLATEAU / LOD1</small></div>
+          <div><b>地形</b><small>PLATEAU-Terrain / quantized mesh</small></div>
+          <div><b>写真</b><small>地理院写真・PLATEAU-Ortho 2023</small></div>
+        </div>
+        <div class="start-actions">
+          <button id="startOverviewBtn" class="ui-btn primary">キャンパスを表示</button>
+          <button id="startWalkBtn" class="ui-btn">現在の中心から歩く</button>
+        </div>
+        <div class="accuracy-note"><b>精度について：</b>藤沢市の公開索引図によると、LOD2建築物は藤沢駅南口・沿岸部・江の島周辺のみです。SFCは市全域LOD1の対象で、外壁・窓・屋根設備の詳細形状までは保証されません。SFC Pointcloud 2020は慶應が3〜10cm精度と発表していますが、一般向けに再利用できる機械可読データの取得条件は未確認のため、このアプリにはまだ統合していません。</div>
+      </div>
+    </div>
+
+    <div id="mapModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="公式キャンパスマップ">
+      <div class="modal-card small-card">
+        <div class="modal-head"><div><h2>公式キャンパスマップ</h2><p>最新の施設案内・構内図は慶應義塾大学の公式ページで確認してください。</p></div><button class="close-btn" data-close="mapModal">閉じる</button></div>
+        <p>本公開版では、提供されたPDF・地図画像の再配布許諾を確認できていないため、元画像をサーバーへ掲載していません。施設名称・配置の整理には参考資料を使用しています。</p>
+        <p class="modal-note">バリアフリー設備、通行可能な経路、AEDの設置場所は変更される場合があります。実際に利用する際は大学の最新案内と現地表示を確認してください。</p>
+        <div class="modal-actions"><a class="ui-btn primary" href="https://www.keio.ac.jp/ja/about/campus/sfc/map/" target="_blank" rel="noopener">慶應公式キャンパスマップを開く ↗</a></div>
+      </div>
+    </div>
+
+    <div id="placesModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="施設一覧">
+      <div class="modal-card">
+        <div class="modal-head"><div><h2>SFC施設一覧</h2><p>慶應公式キャンパスマップに掲載されている施設名。位置ピンは未測位のため、名称・概要の一覧として表示。</p></div><button class="close-btn" data-close="placesModal">閉じる</button></div>
+        <div id="facilityList" class="facility-grid"></div>
+        <div class="modal-note">この一覧は現時点で公式図の施設名と概要を整理したものです。建物ごとの正確な外形・入口座標・内部構造は個別検証が必要です。</div>
+      </div>
+    </div>
+
+    <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="使い方">
+      <div class="modal-card small-card">
+        <div class="modal-head"><h2>操作とデータについて</h2><button class="close-btn" data-close="helpModal">閉じる</button></div>
+        <h3>俯瞰モード</h3><p>マウス／指で地図を回転・移動し、ホイール／ピンチでズーム。地表をクリックすると歩行開始地点を選択します。</p>
+        <h3>一人称モード</h3><p>PC：WASDで移動、Shiftで速歩、マウスで視点。スマホ：左スティックで移動、右側をスワイプして視点変更。</p>
+        <h3>データと限界</h3><p>PLATEAU配信APIとPLATEAU-Terrainは試験運用のサービスで、予告なくURLや提供内容が変更される可能性があります。建物の衝突抑制は描画中の深度情報に依存する簡易方式で、全ての細い柱・ガラス面・樹木を検知することは保証しません。</p>
+      </div>
+    </div>
+
+    <button id="helpBtn" class="help-btn" aria-label="ヘルプ">?</button>
+  </main>
+  <script src="./src/app.js"></script>
+</body>
+</html>
