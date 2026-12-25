@@ -1,127 +1,125 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-  <meta name="theme-color" content="#101923">
-  <meta name="description" content="慶應義塾大学 湘南藤沢キャンパスを実測系3D都市モデル・地形・航空写真で歩く一人称マップ">
-  <title>SFC WALK | First-person campus explorer</title>
-  <link rel="preconnect" href="https://cesium.com">
-  <link rel="preconnect" href="https://api.plateauview.mlit.go.jp">
-  <link rel="preconnect" href="https://tile.plateauview.mlit.go.jp">
-  <link rel="preconnect" href="https://cyberjapandata.gsi.go.jp">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
-  <link rel="stylesheet" href="./styles.css">
-  <script>window.CESIUM_BASE_URL = 'https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
-  <script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101923">
+<meta name="description" content="慶應義塾大学 湘南藤沢キャンパスの3D地図・一人称ウォーク">
+<title>SFC WALK v2.3</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cyberjapandata.gsi.go.jp" crossorigin>
+<link rel="preconnect" href="https://tile.plateauview.mlit.go.jp" crossorigin>
+<link rel="preconnect" href="https://api.plateauview.mlit.go.jp" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Widgets/widgets.css">
+<style>
+:root{color-scheme:dark;--ink:#edf5f2;--muted:#aabbb6;--line:rgba(226,243,236,.18);--glass:rgba(8,20,27,.88);--glass2:rgba(8,18,24,.96);--accent:#b5e5d2;--green:#60c19a;--gold:#e6c779;--danger:#ff9d91;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}*{box-sizing:border-box}html,body,#app{width:100%;height:100%;height:100dvh;margin:0;overflow:hidden;background:#203a32;color:var(--ink)}body{overscroll-behavior:none}button,a{font:inherit}button{cursor:pointer}#cesiumContainer{position:fixed;inset:0;background:linear-gradient(#8db5c7,#b8c8bb 55%,#718e70)}#cesiumContainer canvas{outline:none}.glass{background:var(--glass);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25);backdrop-filter:blur(14px)}.topbar{position:fixed;z-index:5;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;pointer-events:none}.brand{pointer-events:auto;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:15px;background:var(--glass);box-shadow:0 8px 24px #0003}.brand-kicker{display:block;color:var(--muted);font-size:9px;letter-spacing:.13em;font-weight:800}.brand strong{display:block;margin-top:3px;font-size:19px}.brand small{color:var(--accent);font-size:10px}.mode-label{display:block;margin-top:2px;color:#d4e5df;font-size:11px}.actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:7px;pointer-events:auto}.btn{min-height:39px;padding:9px 13px;border:1px solid var(--line);border-radius:11px;background:rgba(8,21,28,.92);color:var(--ink);font-size:12px;font-weight:750;box-shadow:0 5px 16px #0003}.btn.primary{background:var(--green);color:#08231a;border-color:transparent}.btn:disabled{opacity:.55;cursor:wait}.hidden{display:none!important}.panel{position:fixed;z-index:4;top:100px;left:12px;width:270px;padding:13px;border-radius:15px}.panel-title{margin-bottom:8px;color:var(--accent);font-size:11px;font-weight:900;letter-spacing:.08em}.layer{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:11px}.layer input{width:16px;height:16px;accent-color:var(--green)}.layer em{margin-left:auto;color:var(--muted);font-size:9px;font-style:normal}.note{margin-top:8px;color:var(--muted);font-size:9px;line-height:1.5}.location{position:fixed;z-index:4;top:100px;right:12px;min-width:190px;max-width:240px;padding:12px 14px;border-radius:14px}.location .cap{color:var(--accent);font-size:9px;font-weight:900;letter-spacing:.12em}.location strong{display:block;margin-top:4px;font-size:13px}.coords{margin-top:3px;color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}.status{margin-top:6px;color:var(--gold);font-size:10px;line-height:1.45}.bottom{position:fixed;z-index:4;left:12px;right:12px;bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 12px;border-radius:12px;color:#cfdbd7;font-size:10px}.credit{white-space:nowrap;color:var(--muted);font-size:9px}.overlay,.modal{position:fixed;inset:0;z-index:12;display:grid;place-items:center;padding:16px;background:#030a0fc9;backdrop-filter:blur(8px)}.card{width:min(720px,100%);max-height:min(92dvh,900px);overflow:auto;padding:clamp(18px,3vw,28px);border:1px solid var(--line);border-radius:22px;background:var(--glass2);box-shadow:0 24px 80px #0008}.eyebrow{color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.18em}.card h1{margin:12px 0 9px;font-size:clamp(30px,6vw,49px);line-height:1}.card h1 span{display:block;margin-top:9px;color:#c3d5d0;font-size:clamp(13px,2vw,17px);font-weight:550;letter-spacing:.02em}.card p{color:#c3cfcc;font-size:12px;line-height:1.75}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.facts div{padding:11px;border:1px solid var(--line);border-radius:11px;background:#def5eb0b}.facts b{display:block;font-size:11px}.facts small{display:block;margin-top:4px;color:var(--muted);font-size:9px;line-height:1.5}.start-actions{display:flex;flex-wrap:wrap;gap:8px}.accuracy{margin-top:15px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.7}.modal-card{width:min(680px,100%);max-height:85dvh;overflow:auto;padding:18px;border-radius:17px}.modal-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.modal h2{margin:0;font-size:17px}.modal p{font-size:11px;line-height:1.7;color:#c3cfcc}.facilities{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.facility{padding:10px;border:1px solid var(--line);border-radius:10px;background:#def5eb08}.facility b{display:block;font-size:11px}.facility span{display:block;margin-top:3px;color:var(--muted);font-size:9px;line-height:1.5}.walkhud{position:fixed;inset:0;z-index:3;pointer-events:none}.walktip{position:absolute;left:12px;bottom:62px;padding:9px 11px;border-radius:11px;font-size:10px;line-height:1.5}.walktip b{display:block;color:var(--accent)}.desktop-hint{position:absolute;right:12px;bottom:64px;padding:8px 11px;border-radius:10px;background:#06151dbb;color:#e2ece8;font-size:10px}.crosshair{position:fixed;z-index:4;top:50%;left:50%;width:16px;height:16px;transform:translate(-50%,-50%);pointer-events:none}.crosshair:before,.crosshair:after{content:"";position:absolute;background:white;box-shadow:0 1px 3px #000}.crosshair:before{left:0;top:7px;width:16px;height:1px}.crosshair:after{left:7px;top:0;width:1px;height:16px}.mobile-controls{position:absolute;inset:0;pointer-events:auto;touch-action:none}.joystick{position:absolute;left:22px;bottom:calc(max(82px,env(safe-area-inset-bottom) + 72px));width:120px;height:120px;border:1px solid #e7f5ed77;border-radius:50%;background:#04141c66;touch-action:none}.knob{position:absolute;left:50%;top:50%;width:48px;height:48px;transform:translate(-50%,-50%);border:1px solid #dcfaed99;border-radius:50%;background:#b5e5d277}.look{position:absolute;right:0;top:20%;bottom:16%;width:55%;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;color:#ffffff77;font-size:10px;touch-action:none}.help{position:fixed;z-index:6;right:13px;bottom:60px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--glass);color:var(--ink);font-weight:900}.loading{position:fixed;inset:0;z-index:15;display:grid;place-items:center;background:#030a0f66;transition:opacity .2s}.loading-card{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:90vw;padding:20px 24px;border:1px solid var(--line);border-radius:16px;background:var(--glass);text-align:center}.spinner{width:24px;height:24px;border:2px solid #b5e5d244;border-top-color:var(--green);border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.toast{position:fixed;z-index:20;left:50%;bottom:90px;transform:translateX(-50%);max-width:min(92vw,520px);padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#06151df2;color:var(--ink);font-size:11px;line-height:1.5;text-align:center;box-shadow:0 8px 25px #0006}.viewer .cesium-viewer-bottom{left:10px}.cesium-viewer-toolbar,.cesium-viewer-animationContainer,.cesium-viewer-timelineContainer,.cesium-viewer-fullscreenContainer{display:none!important}.hidden{display:none!important}
+@media(max-width:760px){.topbar{display:block;left:9px;right:9px}.brand{width:max-content;max-width:calc(100% - 18px);min-width:0;padding:8px 10px}.brand-kicker{font-size:7px}.brand strong{font-size:15px}.actions{justify-content:flex-start;margin-top:6px;gap:5px}.btn{min-height:34px;padding:7px 9px;font-size:10px}.panel{top:134px;left:9px;width:min(195px,47vw);max-height:38dvh;overflow:auto;padding:9px}.panel-title{font-size:10px}.layer{gap:5px;padding:4px 0;font-size:9px}.layer input{width:14px;height:14px}.location{top:134px;right:9px;min-width:0;width:min(155px,43vw);padding:9px}.location strong{font-size:10px}.coords,.status{font-size:8px}.bottom{left:8px;right:8px;bottom:max(7px,env(safe-area-inset-bottom));padding:8px;font-size:9px}.credit{display:none}.facts{grid-template-columns:1fr}.card{padding:16px}.card h1{font-size:29px}.facilities{grid-template-columns:1fr}.walktip{left:9px;bottom:calc(max(145px,env(safe-area-inset-bottom) + 132px));max-width:70%;font-size:9px}.desktop-hint{display:none}.modal{padding:8px}.modal-card{padding:13px}}
+body.walking .brand,body.walking #homeBtn,body.walking #mapBtn,body.walking #placesBtn,body.walking .panel,body.walking .bottom,body.walking .help{display:none!important}body.walking .topbar{left:auto;right:9px;width:auto}body.walking .actions{margin:0}body.walking #exitBtn{min-height:42px;padding-inline:16px}body.walking .location{top:62px;left:9px;right:auto;min-width:140px;max-width:165px}body.walking .walktip{max-width:62%}
+</style>
+<script>window.CESIUM_BASE_URL='https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/';</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.148.1/Build/Cesium/Cesium.js"></script>
 </head>
 <body>
-  <main id="app">
-    <div id="cesiumContainer" aria-label="SFC 3D campus map"></div>
+<main id="app">
+  <div id="cesiumContainer" aria-label="SFC 3D campus map"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-kicker">KEIO UNIVERSITY · SHONAN FUJISAWA CAMPUS</span><strong>SFC WALK <small>v2.3</small></strong><span id="modeLabel" class="mode-label">3Dキャンパス俯瞰モード</span></div>
+    <nav class="actions"><button id="homeBtn" class="btn">全体表示</button><button id="mapBtn" class="btn">構内図</button><button id="placesBtn" class="btn">施設一覧</button><button id="walkBtn" class="btn primary">一人称で歩く</button><button id="exitBtn" class="btn hidden">俯瞰に戻る</button></nav>
+  </header>
+  <section class="panel glass" aria-label="表示レイヤー">
+    <div class="panel-title">表示レイヤー</div>
+    <label class="layer"><input id="buildingToggle" type="checkbox" checked><span>藤沢市PLATEAU 3D建物</span><em id="buildingState">準備中</em></label>
+    <label class="layer"><input id="terrainToggle" type="checkbox" checked><span>PLATEAU実測系地形</span><em id="terrainState">準備中</em></label>
+    <label class="layer"><input id="standardToggle" type="checkbox" checked><span>地理院・標準地図</span><em id="standardState">表示中</em></label>
+    <label class="layer"><input id="photoToggle" type="checkbox"><span>地理院・全国最新写真</span><em id="photoState">OFF</em></label>
+    <label class="layer"><input id="footprintToggle" type="checkbox" checked><span>SFC建物輪郭（参考）</span><em id="footprintState">読込中</em></label>
+    <label class="layer"><input id="poiToggle" type="checkbox" checked><span>構内設備・施設位置（参考）</span><em id="poiState">読込中</em></label>
+    <button id="loadBtn" class="btn primary" style="width:100%;margin-top:8px">実データを再読み込み</button>
+    <div class="note">SFCの3D建物はPLATEAU LOD1です。地理院標準地図を常時の下地にし、写真タイルが取れない場合も地表が消えない構成です。SFC建物輪郭・設備位置はNetSFC公開データ（MIT）の参考レイヤーです。PLATEAU-Ortho 2023は藤沢市対象外のため使用しません。</div>
+  </section>
+  <aside class="location glass"><div class="cap">現在地</div><strong id="locationText">SFCキャンパス付近</strong><div class="coords" id="coords">35.388013, 139.427274</div><div class="status" id="status">CesiumJSを初期化しています。</div></aside>
+  <div id="crosshair" class="crosshair hidden"></div>
+  <section id="walkHud" class="walkhud hidden"><div class="walktip glass"><b>一人称・歩行操作</b><span id="walkInstruction">WASD：移動　Shift：速歩　マウス：視点</span><span>建物衝突は簡易判定です。階段・入口・樹木は未検証です。</span></div><div id="desktopHint" class="desktop-hint">画面をクリックして視点操作（Escで解除）</div><div id="mobileControls" class="mobile-controls hidden"><div id="joystick" class="joystick"><div id="knob" class="knob"></div></div><div id="look" class="look">右側をスワイプして見回す</div></div></section>
+  <div class="bottom glass"><span id="hint">地図をドラッグして回転・ズーム。地表をタップすると歩行開始地点を選べます。</span><span class="credit">地理院タイル・PLATEAU・NetSFC参考データ・Cesium ion</span></div>
+  <button id="helpBtn" class="help">?</button>
+  <div id="startOverlay" class="overlay"><div class="card glass"><div class="eyebrow">KEIO SFC · DIGITAL CAMPUS</div><h1>SFC WALK <span>Real-world 3D · First-person exploration</span></h1><p>慶應義塾大学 湘南藤沢キャンパス周辺を、藤沢市PLATEAUの3D建物・全国対応の地形・国土地理院の地図と航空写真で表示します。標準地図を下地に、SFC建物輪郭とAED・トイレ等の施設参考座標も重ねて表示します。</p><div class="facts"><div><b>3D建物</b><small>藤沢市PLATEAU / LOD1</small></div><div><b>地形</b><small>PLATEAU-Terrain / 楕円体高</small></div><div><b>地図・写真</b><small>国土地理院 / 標準地図・全国最新写真</small></div></div><div class="start-actions"><button id="startOverview" class="btn primary">キャンパスを表示</button><button id="startWalk" class="btn">現在地から歩く</button></div><div class="accuracy"><b>精度について：</b>藤沢市のPLATEAU建物はSFC周辺でLOD1が中心です。外壁・窓・屋根設備・建物内部を完全再現するデータではありません。歩行は地形標高を確認できた地点でのみ開始します。高さが取れない場合に固定値で地下／空中へ配置することはしません。</div></div></div>
+  <div id="mapModal" class="modal hidden"><div class="modal-card glass"><div class="modal-head"><div><h2>公式キャンパスマップ</h2><p>提供された構内図・バリアフリーマップを施設名称と配置の参考に使用しています。</p></div><button class="btn" data-close="mapModal">閉じる</button></div><p>地図画像そのものは再配布条件を確認できていないため掲載していません。最新の施設案内は大学公式ページで確認してください。</p><p><a href="https://www.keio.ac.jp/ja/about/campus/sfc/map/" target="_blank" rel="noopener" style="color:var(--accent)">慶應公式キャンパスマップを開く ↗</a></p><details style="margin-top:12px;color:var(--muted);font-size:10px;line-height:1.6"><summary>参考データのライセンス（NetSFC）</summary><pre style="white-space:pre-wrap;font:inherit">MIT License
 
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-kicker">KEIO UNIVERSITY · SHONAN FUJISAWA CAMPUS</span>
-        <strong>SFC WALK <small>v2.1</small></strong>
-        <span id="modeLabel" class="mode-label">3Dキャンパス俯瞰モード</span>
-      </div>
-      <nav class="top-actions" aria-label="Main controls">
-        <button id="homeBtn" class="ui-btn">全体表示</button>
-        <button id="mapBtn" class="ui-btn">構内図</button>
-        <button id="placesBtn" class="ui-btn">施設一覧</button>
-        <button id="walkBtn" class="ui-btn primary">一人称で歩く</button>
-        <button id="exitWalkBtn" class="ui-btn hidden">俯瞰に戻る</button>
-      </nav>
-    </header>
+Copyright (c) 2026 Tian Yi
 
-    <section class="layer-panel glass" aria-label="3D data layers">
-      <div class="panel-heading">表示レイヤー</div>
-      <label class="switch-row"><input id="buildingsToggle" type="checkbox" checked><span>PLATEAU 3D建物</span><em id="buildingsState">未読込</em></label>
-      <label class="switch-row"><input id="terrainToggle" type="checkbox" checked><span>PLATEAU実測系地形</span><em id="terrainState">未読込</em></label>
-      <label class="switch-row"><input id="orthoToggle" type="checkbox"><span>PLATEAU航空写真 2023</span><em>任意</em></label>
-      <label class="switch-row"><input id="gsiToggle" type="checkbox" checked><span>地理院・全国写真</span><em>基本</em></label>
-      <button id="loadDataBtn" class="ui-btn wide">実データを読み込む</button>
-      <div class="tiny-note">3D建物は藤沢市2025年度PLATEAU。SFCはLOD1対象です。LOD2対象外。</div>
-    </section>
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-    <aside class="location-card glass">
-      <div class="location-title">現在地</div>
-      <div id="locationText">SFCキャンパス付近</div>
-      <div id="coordinateText" class="coords">35.388013, 139.427274</div>
-      <div id="streamStatus" class="stream-status">地図データ待機中</div>
-    </aside>
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-    <div id="crosshair" class="crosshair hidden"><i></i><b></b></div>
-
-    <div id="walkHud" class="walk-hud hidden">
-      <div class="walk-tip glass"><b>歩行操作</b><span>WASD：移動　Shift：速歩　マウス：視点</span><span>前方の3D建物を検出した場合は衝突を抑制します。</span></div>
-      <div id="desktopHint" class="desktop-hint">画面をクリックしてマウス視点を有効化（Escで解除）</div>
-      <div id="mobileControls" class="mobile-controls hidden">
-        <div id="joystick" class="joystick"><div id="stickKnob" class="stick-knob"></div></div>
-        <div id="lookZone" class="look-zone">ここをスワイプして見回す</div>
-      </div>
-    </div>
-
-    <div class="bottom-bar glass">
-      <div id="hintText">地図をドラッグして回転・ズーム。地面をタップすると、その地点から歩き始められます。</div>
-      <div class="bottom-right"><span class="data-dot"></span><span>PLATEAU / GSI / Keio public maps</span></div>
-    </div>
-
-    <div id="loading" class="loading-layer">
-      <div class="loading-card glass">
-        <div id="loadingSpinner" class="spinner"></div>
-        <strong id="loadingTitle">SFC WALKを準備しています</strong>
-        <span id="loadingMessage">CesiumJSと地図レイヤーを初期化しています。</span>
-        <button id="retryBtn" class="ui-btn hidden" type="button">再読み込み</button>
-      </div>
-    </div>
-
-    <div id="startOverlay" class="overlay">
-      <div class="start-card glass">
-        <div class="eyebrow">KEIO SFC · DIGITAL CAMPUS</div>
-        <h1>SFC WALK <span>Real-world 3D · First-person exploration</span></h1>
-        <p>慶應義塾大学 湘南藤沢キャンパス周辺を、藤沢市の3D都市モデル、PLATEAU地形タイル、航空写真で表示します。建物・地形は公開データに基づく地理座標上のモデルです。</p>
-        <div class="start-grid">
-          <div><b>3D建物</b><small>藤沢市2025年度 PLATEAU / LOD1</small></div>
-          <div><b>地形</b><small>PLATEAU-Terrain / quantized mesh</small></div>
-          <div><b>写真</b><small>地理院写真・PLATEAU-Ortho 2023</small></div>
-        </div>
-        <div class="start-actions">
-          <button id="startOverviewBtn" class="ui-btn primary">キャンパスを表示</button>
-          <button id="startWalkBtn" class="ui-btn">現在の中心から歩く</button>
-        </div>
-        <div class="accuracy-note"><b>精度について：</b>藤沢市の公開索引図によると、LOD2建築物は藤沢駅南口・沿岸部・江の島周辺のみです。SFCは市全域LOD1の対象で、外壁・窓・屋根設備の詳細形状までは保証されません。SFC Pointcloud 2020は慶應が3〜10cm精度と発表していますが、一般向けに再利用できる機械可読データの取得条件は未確認のため、このアプリにはまだ統合していません。</div>
-      </div>
-    </div>
-
-    <div id="mapModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="公式キャンパスマップ">
-      <div class="modal-card small-card">
-        <div class="modal-head"><div><h2>公式キャンパスマップ</h2><p>最新の施設案内・構内図は慶應義塾大学の公式ページで確認してください。</p></div><button class="close-btn" data-close="mapModal">閉じる</button></div>
-        <p>本公開版では、提供されたPDF・地図画像の再配布許諾を確認できていないため、元画像をサーバーへ掲載していません。施設名称・配置の整理には参考資料を使用しています。</p>
-        <p class="modal-note">バリアフリー設備、通行可能な経路、AEDの設置場所は変更される場合があります。実際に利用する際は大学の最新案内と現地表示を確認してください。</p>
-        <div class="modal-actions"><a class="ui-btn primary" href="https://www.keio.ac.jp/ja/about/campus/sfc/map/" target="_blank" rel="noopener">慶應公式キャンパスマップを開く ↗</a></div>
-      </div>
-    </div>
-
-    <div id="placesModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="施設一覧">
-      <div class="modal-card">
-        <div class="modal-head"><div><h2>SFC施設一覧</h2><p>慶應公式キャンパスマップに掲載されている施設名。位置ピンは未測位のため、名称・概要の一覧として表示。</p></div><button class="close-btn" data-close="placesModal">閉じる</button></div>
-        <div id="facilityList" class="facility-grid"></div>
-        <div class="modal-note">この一覧は現時点で公式図の施設名と概要を整理したものです。建物ごとの正確な外形・入口座標・内部構造は個別検証が必要です。</div>
-      </div>
-    </div>
-
-    <div id="helpModal" class="modal hidden" role="dialog" aria-modal="true" aria-label="使い方">
-      <div class="modal-card small-card">
-        <div class="modal-head"><h2>操作とデータについて</h2><button class="close-btn" data-close="helpModal">閉じる</button></div>
-        <h3>俯瞰モード</h3><p>マウス／指で地図を回転・移動し、ホイール／ピンチでズーム。地表をクリックすると歩行開始地点を選択します。</p>
-        <h3>一人称モード</h3><p>PC：WASDで移動、Shiftで速歩、マウスで視点。スマホ：左スティックで移動、右側をスワイプして視点変更。</p>
-        <h3>データと限界</h3><p>PLATEAU配信APIとPLATEAU-Terrainは試験運用のサービスで、予告なくURLや提供内容が変更される可能性があります。建物の衝突抑制は描画中の深度情報に依存する簡易方式で、全ての細い柱・ガラス面・樹木を検知することは保証しません。</p>
-      </div>
-    </div>
-
-    <button id="helpBtn" class="help-btn" aria-label="ヘルプ">?</button>
-  </main>
-  <script src="./app.js"></script>
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre><a href="https://github.com/Keio-SFC-AIS/NetSFC" target="_blank" rel="noopener" style="color:var(--accent)">NetSFC source repository ↗</a></details></div></div>
+  <div id="placesModal" class="modal hidden"><div class="modal-card glass"><div class="modal-head"><div><h2>SFC施設一覧</h2><p>公式案内図に掲載されている施設名。未測位の位置ピンは表示していません。</p></div><button class="btn" data-close="placesModal">閉じる</button></div><div id="facilityList" class="facilities"></div><p>建物ごとの入口座標・内部構造・通行可能性は個別確認が必要です。</p></div></div>
+  <div id="helpModal" class="modal hidden"><div class="modal-card glass"><div class="modal-head"><h2>操作方法</h2><button class="btn" data-close="helpModal">閉じる</button></div><p><b>俯瞰：</b>ドラッグで回転、ホイール／ピンチでズーム。地表をクリック／タップすると歩行開始地点を指定します。</p><p><b>PC歩行：</b>WASDで移動、Shiftで速歩、マウスで見回し。画面クリックでマウス視点を有効化、Escで解除。</p><p><b>スマホ歩行：</b>左下スティックで移動、右側の広い領域をスワイプして見回します。</p><p><b>標高：</b>PLATEAU-Terrainの楕円体高を利用します。取得失敗時に適当な固定標高で歩行開始することはありません。</p></div></div>
+  <div id="loading" class="loading"><div class="loading-card"><div class="spinner"></div><b id="loadingTitle">地図を準備しています</b><span id="loadingMessage" style="font-size:11px;color:var(--muted)">CesiumJSと地図レイヤーを初期化しています。</span></div></div>
+  <div id="toast" class="toast hidden"></div>
+</main>
+<script>
+(() => {
+'use strict';
+const CONFIG={anchor:{lat:35.3880131,lon:139.4272742},buildingUrl:'https://api.plateauview.mlit.go.jp/datacatalog/3dtiles/14205-bldg-lod1-latest/tileset.json',terrainUrl:'https://tile.plateauview.mlit.go.jp/terrain/layer.json',gsiStd:'https://cyberjapandata.gsi.go.jp/xyz/std/{z}/{x}/{y}.png',gsiPhoto:'https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/{z}/{x}/{y}.jpg',eye:1.65,speed:2.2,run:4.2,radius:1400};
+const $=id=>document.getElementById(id),touch=matchMedia('(pointer:coarse)').matches||('ontouchstart'in window);
+const state={mode:'overview',viewer:null,tileset:null,terrain:null,terrainPromise:null,buildingPromise:null,stdLayer:null,photoLayer:null,referenceData:null,footprintEntities:[],poiEntities:[],footprintCount:0,poiCount:0,referencePromise:null,selected:{lat:CONFIG.anchor.lat,lon:CONFIG.anchor.lon,height:null},player:{lat:CONFIG.anchor.lat,lon:CONFIG.anchor.lon,height:null,heading:0,pitch:-0.025},keys:new Set(),move:{x:0,y:0},joyId:null,lookId:null,lastX:0,lastY:0,raf:0,lastTime:0,lastSample:0,samplePoint:null,sampleSeq:0,cache:new Map(),pointerLocked:false,collisionWarning:false};
+const ui={status:$('status'),coords:$('coords'),location:$('locationText'),mode:$('modeLabel'),hint:$('hint'),loading:$('loading'),loadingTitle:$('loadingTitle'),loadingMessage:$('loadingMessage')};
+function status(t,kind='info'){ui.status.textContent=t;ui.status.style.color=kind==='ok'?'#8ce0b6':kind==='bad'?'var(--danger)':'var(--gold)';}
+function toast(t,ms=3000){const e=$('toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.add('hidden'),ms);}
+function showLoading(t,m){ui.loadingTitle.textContent=t;ui.loadingMessage.textContent=m;ui.loading.classList.remove('hidden');}
+function hideLoading(){ui.loading.classList.add('hidden');}
+function updateCoords(){ui.coords.textContent=`${state.player.lat.toFixed(6)}, ${state.player.lon.toFixed(6)}`;}
+function distanceM(a,b){const lat=(a.lat+b.lat)*Math.PI/360;const north=(b.lat-a.lat)*111132.92;const east=(b.lon-a.lon)*111412.84*Math.cos(lat);return Math.hypot(east,north);}
+function offsetMeters(lat,lon,east,north){const cos=Math.max(.1,Math.cos(Cesium.Math.toRadians(lat)));return{lat:lat+north/111132.92,lon:lon+east/(111412.84*cos)};}
+function insideRadius(p){return distanceM(CONFIG.anchor,p)<=CONFIG.radius;}
+function addImagery(url,credit,maxLevel){const p=new Cesium.UrlTemplateImageryProvider({url,tilingScheme:new Cesium.WebMercatorTilingScheme(),minimumLevel:5,maximumLevel:maxLevel,credit:new Cesium.Credit(credit)});p.errorEvent.addEventListener((err)=>{console.warn('Imagery tile error',url,err);});return state.viewer.imageryLayers.addImageryProvider(p);}
+function addStandard(){if(state.stdLayer)return state.stdLayer;state.stdLayer=addImagery(CONFIG.gsiStd,'地理院タイル（標準地図）',18);state.stdLayer.show=true;$('standardState').textContent='表示';return state.stdLayer;}
+function addPhoto(){if(state.photoLayer)return state.photoLayer;state.photoLayer=addImagery(CONFIG.gsiPhoto,'地理院タイル（全国最新写真）',18);state.photoLayer.show=false;state.photoLayer.alpha=.96;return state.photoLayer;}
+async function loadTerrain(){if(state.terrain)return state.terrain;if(state.terrainPromise)return state.terrainPromise;$('terrainState').textContent='読込中';state.terrainPromise=(async()=>{const p=await Cesium.CesiumTerrainProvider.fromUrl(CONFIG.terrainUrl,{requestVertexNormals:true});state.viewer.terrainProvider=p;state.viewer.scene.globe.show=true;state.viewer.scene.globe.depthTestAgainstTerrain=true;state.terrain=p;$('terrainState').textContent='初期化済';return p;})();try{return await state.terrainPromise;}catch(e){state.terrainPromise=null;$('terrainState').textContent='失敗';console.error(e);throw new Error('PLATEAU-Terrainの初期化に失敗しました。ネットワークまたは配信サービスを確認してください。');}}
+async function loadBuildings(){if(state.tileset)return state.tileset;if(state.buildingPromise)return state.buildingPromise;$('buildingState').textContent='読込中';state.buildingPromise=(async()=>{const t=await Cesium.Cesium3DTileset.fromUrl(CONFIG.buildingUrl,{maximumScreenSpaceError:touch?12:6,dynamicScreenSpaceError:true,dynamicScreenSpaceErrorDensity:.00278,dynamicScreenSpaceErrorFactor:4,skipLevelOfDetail:true,baseScreenSpaceError:1024,skipScreenSpaceErrorFactor:16,skipLevels:1,immediatelyLoadDesiredLevelOfDetail:false,loadSiblings:false});t.show=$('buildingToggle').checked;state.viewer.scene.primitives.add(t);state.tileset=t;$('buildingState').textContent='初期化済';return t;})();try{return await state.buildingPromise;}catch(e){state.buildingPromise=null;$('buildingState').textContent='失敗';console.error(e);throw new Error('藤沢市PLATEAU建物タイルを読み込めませんでした。');}}
+async function loadData(){const jobs=[];if($('terrainToggle').checked)jobs.push(loadTerrain());if($('buildingToggle').checked)jobs.push(loadBuildings());const res=await Promise.allSettled(jobs);const errors=res.filter(x=>x.status==='rejected');if(errors.length){status(errors.map(x=>x.reason?.message||'読込エラー').join(' / '),'bad');return false;}status('建物・地形の初期化が完了。地表タイルは表示状態を監視中です。','ok');return true;}
+async function groundHeight(lat,lon){const k=`${lat.toFixed(6)}:${lon.toFixed(6)}`;if(state.cache.has(k))return state.cache.get(k);if(!state.terrain)return null;if(state.terrain){try{const c=Cesium.Cartographic.fromDegrees(lon,lat);const r=await Cesium.sampleTerrainMostDetailed(state.terrain,[c]);const h=r?.[0]?.height;if(Number.isFinite(h)){state.cache.set(k,h);return h;}}catch(e){console.warn('sampleTerrainMostDetailed failed',e);}}
+// Fallback only to terrain already loaded by the globe; never substitute an arbitrary altitude.
+try{const c=Cesium.Cartographic.fromDegrees(lon,lat);const h=state.viewer.scene.globe.getHeight(c);if(Number.isFinite(h)){state.cache.set(k,h);return h;}}catch(e){console.warn('globe.getHeight failed',e);}return null;}
+function setCamera(){const p=state.player;if(!Number.isFinite(p.height))return;const pos=Cesium.Cartesian3.fromDegrees(p.lon,p.lat,p.height+CONFIG.eye);state.viewer.camera.setView({destination:pos,orientation:{heading:Cesium.Math.toRadians(p.heading),pitch:p.pitch,roll:0}});}
+function focus(animate=true){const p=CONFIG.anchor;const opts={destination:Cesium.Cartesian3.fromDegrees(p.lon,p.lat,1150),orientation:{heading:Cesium.Math.toRadians(8),pitch:Cesium.Math.toRadians(-62),roll:0},duration:animate?1.7:0};if(animate)state.viewer.camera.flyTo(opts);else state.viewer.camera.setView(opts);}
+function setMode(walk){state.mode=walk?'walk':'overview';document.body.classList.toggle('walking',walk);$('modeLabel').textContent=walk?'一人称・歩行モード':'3Dキャンパス俯瞰モード';$('walkBtn').classList.toggle('hidden',walk);$('exitBtn').classList.toggle('hidden',!walk);$('walkHud').classList.toggle('hidden',!walk);$('crosshair').classList.toggle('hidden',!walk);$('mobileControls').classList.toggle('hidden',!walk||!touch);$('desktopHint').classList.toggle('hidden',!walk||touch);state.viewer.scene.screenSpaceCameraController.enableInputs=!walk;state.viewer.scene.screenSpaceCameraController.enableCollisionDetection=!walk;}
+function pickPosition(screenPos){const ray=state.viewer.camera.getPickRay(screenPos);if(!ray)return null;return state.viewer.scene.globe.pick(ray,state.viewer.scene)||state.viewer.camera.pickEllipsoid(screenPos,Cesium.Ellipsoid.WGS84)||null;}
+async function chooseStart(lat,lon){if(!insideRadius({lat,lon})){toast('歩行開始地点はキャンパス付近の範囲内を選んでください。');return;}status('選択地点の実測系標高を確認しています…');const h=await groundHeight(lat,lon);if(!Number.isFinite(h)){status('この地点の地形標高を取得できません。別の地表地点を選んでください。','bad');toast('標高を確認できないため、歩行開始地点には設定しません。');return;}state.selected={lat,lon,height:h};if(state.marker)state.viewer.entities.remove(state.marker);state.marker=state.viewer.entities.add({position:Cesium.Cartesian3.fromDegrees(lon,lat,h+.15),point:{pixelSize:12,color:Cesium.Color.fromCssColorString('#f5d16f'),outlineColor:Cesium.Color.BLACK,outlineWidth:2},label:{text:'歩行開始地点',font:'12px sans-serif',fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:3,style:Cesium.LabelStyle.FILL_AND_OUTLINE,pixelOffset:new Cesium.Cartesian2(0,-20),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,2200)}});status('標高確認済み。ここから歩行できます。','ok');toast('歩行開始地点を設定しました。');}
+async function enterWalk(){showLoading('歩行地点を確認しています','地形標高を取得し、カメラを地表の高さに合わせています。');const ok=await loadData();let h=Number.isFinite(state.selected.height)?state.selected.height:await groundHeight(state.selected.lat,state.selected.lon);if(!Number.isFinite(h)){hideLoading();status('標高が確認できないため歩行を開始できません。','bad');toast('先に地表をタップして、標高を確認できる開始地点を選んでください。',4500);return;}state.player={lat:state.selected.lat,lon:state.selected.lon,height:h,heading:0,pitch:-.025};state.samplePoint={lat:state.player.lat,lon:state.player.lon};setMode(true);$('startOverlay').classList.add('hidden');$('locationText').textContent='選択地点付近';updateCoords();setCamera();hideLoading();if(!ok)toast('一部のデータが取得できていません。地表を確認しながら利用してください。',4000);else toast(touch?'左スティックで移動、右側をスワイプして見回します。':'WASDで移動、マウスで見回します。');startLoop();}
+function exitWalk(){setMode(false);stopLoop();state.keys.clear();state.move={x:0,y:0};if(document.pointerLockElement)document.exitPointerLock?.();state.viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(state.player.lon,state.player.lat,500),orientation:{heading:Cesium.Math.toRadians(state.player.heading),pitch:Cesium.Math.toRadians(-48),roll:0},duration:1.2});}
+function obstacleAhead(){if(!state.tileset||!state.viewer.scene.pickPositionSupported)return false;const c=state.viewer.canvas;const pos=state.viewer.scene.pickPosition(new Cesium.Cartesian2(c.clientWidth*.5,c.clientHeight*.5));if(!Cesium.defined(pos))return false;const d=Cesium.Cartesian3.distance(state.viewer.camera.positionWC,pos);return Number.isFinite(d)&&d<.85;}
+function move(dt){const fKey=(state.keys.has('KeyW')||state.keys.has('ArrowUp')?1:0)-(state.keys.has('KeyS')||state.keys.has('ArrowDown')?1:0);const sKey=(state.keys.has('KeyD')||state.keys.has('ArrowRight')?1:0)-(state.keys.has('KeyA')||state.keys.has('ArrowLeft')?1:0);const f=fKey-state.move.y,s=sKey+state.move.x,mag=Math.hypot(f,s);if(mag<.04)return;const ff=f/Math.max(1,mag),ss=s/Math.max(1,mag),run=state.keys.has('ShiftLeft')||state.keys.has('ShiftRight'),v=run?CONFIG.run:CONFIG.speed,hd=Cesium.Math.toRadians(state.player.heading);const east=(Math.sin(hd)*ff+Math.cos(hd)*ss)*v*dt,north=(Math.cos(hd)*ff-Math.sin(hd)*ss)*v*dt;const n=offsetMeters(state.player.lat,state.player.lon,east,north);if(!insideRadius(n)){if(!state.collisionWarning){toast('試作版の歩行範囲を超えるため停止しました。');state.collisionWarning=true;}return;}if((ff>0||Math.abs(ss)>.05)&&obstacleAhead())return;state.player.lat=n.lat;state.player.lon=n.lon;const now=performance.now(),old=state.samplePoint;if(!old||distanceM(old,state.player)>4.5&&now-state.lastSample>650){state.samplePoint={lat:state.player.lat,lon:state.player.lon};state.lastSample=now;const seq=++state.sampleSeq;groundHeight(state.player.lat,state.player.lon).then(h=>{if(seq!==state.sampleSeq||!Number.isFinite(h)||state.mode!=='walk')return;state.player.height=h;});}}
+function loop(){if(state.mode!=='walk'||document.hidden){state.raf=0;return;}state.raf=requestAnimationFrame(loop);const now=performance.now(),dt=Math.min(.04,Math.max(0,(now-state.lastTime)/1000));state.lastTime=now;move(dt);setCamera();if((now|0)%180<18)updateCoords();}
+function startLoop(){if(state.raf||state.mode!=='walk'||document.hidden)return;state.lastTime=performance.now();state.raf=requestAnimationFrame(loop);}function stopLoop(){if(state.raf)cancelAnimationFrame(state.raf);state.raf=0;}
+function addFacilities(){const data=[['Α（アルファ）館／本館','総合受付などを置く本館'],['Ω（オメガ）館','大講義室棟'],['Μ（ミュー）館／メディアセンター','図書館・ITC'],['κ（カッパ）館','研究室・講義室棟'],['ε（エプシロン）館','研究室・講義室棟'],['ι（イオタ）館','研究室・講義室棟'],['ο（オミクロン）館','研究室・講義室棟'],['λ（ラムダ）館','研究室・講義室棟'],['Θ（シータ）館','大講義室棟'],['Δ（デルタ）館','研究棟'],['τ（タウ）館','大学院棟'],['Ψ（サイ）館','クラブハウス棟'],['Φ（フィー）館','クラブハウス棟'],['Γ（ガンマ）館','体育館'],['Σ（シグマ）館','生協・食堂・学生ラウンジ'],['学生ラウンジ／鴨池テラス','Subwayなど'],['Ζ（ゼータ）館','研究棟・DFF-M'],['ν（ニュー）棟','研究棟'],['βヴィレッジ','β1〜4・βドーム・βスタジオ'],['Η（イータ）ヴィレッジ','学生滞在施設'],['中等部・高等部','湘南藤沢中等部・高等部'],['弓道場','弓道場'],['看護医療学部校舎','看護医療学部']];$('facilityList').innerHTML=data.map(([a,b])=>`<div class="facility"><b>${a}</b><span>${b}</span></div>`).join('');}
+function setupInput(){window.addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();if(state.mode!=='walk')return;state.keys.add(e.code);if(e.code==='Escape'&&document.pointerLockElement)document.exitPointerLock?.();},{passive:false});window.addEventListener('keyup',e=>state.keys.delete(e.code));window.addEventListener('blur',()=>{state.keys.clear();state.move={x:0,y:0};});state.viewer.canvas.addEventListener('click',()=>{if(state.mode==='walk'&&!touch&&!document.pointerLockElement)state.viewer.canvas.requestPointerLock?.();});document.addEventListener('pointerlockchange',()=>state.pointerLocked=document.pointerLockElement===state.viewer.canvas);document.addEventListener('mousemove',e=>{if(state.mode!=='walk'||!state.pointerLocked)return;state.player.heading=(state.player.heading-(e.movementX||0)*.10+360)%360;state.player.pitch=Math.max(-1.25,Math.min(.12,state.player.pitch-(e.movementY||0)*.0018));});
+const joy=$('joystick'),knob=$('knob');function updateJoy(e){const r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),rad=39,len=Math.hypot(dx,dy)||1,scale=Math.min(1,rad/len),x=dx*scale,y=dy*scale;knob.style.left=`${50+x/r.width*100}%`;knob.style.top=`${50+y/r.height*100}%`;state.move={x:x/rad,y:y/rad};}joy.addEventListener('pointerdown',e=>{state.joyId=e.pointerId;joy.setPointerCapture(e.pointerId);updateJoy(e);});joy.addEventListener('pointermove',e=>{if(e.pointerId===state.joyId)updateJoy(e);});function endJoy(e){if(e.pointerId!==state.joyId)return;state.joyId=null;state.move={x:0,y:0};knob.style.left='50%';knob.style.top='50%';}joy.addEventListener('pointerup',endJoy);joy.addEventListener('pointercancel',endJoy);
+const look=$('look');look.addEventListener('pointerdown',e=>{state.lookId=e.pointerId;state.lastX=e.clientX;state.lastY=e.clientY;look.setPointerCapture(e.pointerId);});look.addEventListener('pointermove',e=>{if(e.pointerId!==state.lookId||state.mode!=='walk')return;const dx=e.clientX-state.lastX,dy=e.clientY-state.lastY;state.lastX=e.clientX;state.lastY=e.clientY;state.player.heading=(state.player.heading-dx*.17+360)%360;state.player.pitch=Math.max(-1.25,Math.min(.12,state.player.pitch-dy*.003));});function endLook(e){if(e.pointerId===state.lookId)state.lookId=null;}look.addEventListener('pointerup',endLook);look.addEventListener('pointercancel',endLook);
+const handler=new Cesium.ScreenSpaceEventHandler(state.viewer.canvas);handler.setInputAction(e=>{if(state.mode!=='overview')return;const picked=state.viewer.scene.pick(e.position);if(Cesium.defined(picked)&&picked.id?.properties){const nm=getProp(picked.id,'facilityName'),tp=getProp(picked.id,'facilityType'),bl=getProp(picked.id,'building'),fl=getProp(picked.id,'floor');if(nm){toast(`${nm}${bl?` · ${bl}`:''}${fl?` · ${fl}`:''}（NetSFC参考データ）`,3800);return;}}const p=pickPosition(e.position);if(!p){toast('地表を選択できません。別の場所をタップしてください。');return;}const c=Cesium.Cartographic.fromCartesian(p),lat=Cesium.Math.toDegrees(c.latitude),lon=Cesium.Math.toDegrees(c.longitude);chooseStart(lat,lon);},Cesium.ScreenSpaceEventType.LEFT_CLICK);}
+function getProp(e,k){try{const v=e?.properties?.[k];return v&&typeof v.getValue==='function'?v.getValue(state.viewer.clock.currentTime):v;}catch{return null;}}
+function referenceStyle(kind){const colors={aed:'#ff746a',accessible_washroom:'#b9a2ff',washroom:'#62c7ef',elevator:'#f2ce79',restaurants:'#77d6a5',water_fountain:'#5bd0d9',vending_machine:'#ffbd72',Statue:'#efcf78'};return Cesium.Color.fromCssColorString(colors[kind]||'#d8e5dd');}
+function setReferenceLayerVisibility(){const fp=$('footprintToggle').checked,poi=$('poiToggle').checked;state.footprintEntities.forEach(e=>e.show=fp);state.poiEntities.forEach(e=>e.show=poi);$('footprintState').textContent=state.referenceData?(fp?`${state.footprintCount}区画`:'OFF'):'未読込';$('poiState').textContent=state.referenceData?(poi?`${state.poiCount}地点`:'OFF'):'未読込';}
+async function loadCampusReference(){if(state.referenceData){setReferenceLayerVisibility();return state.referenceData;}if(state.referencePromise)return state.referencePromise;$('footprintState').textContent='読込中';$('poiState').textContent='読込中';state.referencePromise=(async()=>{const urls=['https://cdn.jsdelivr.net/gh/Keio-SFC-AIS/NetSFC@b90f8f62c93de8e232d769350c0b2bef1393ecbe/data/facilities.json','https://raw.githubusercontent.com/Keio-SFC-AIS/NetSFC/b90f8f62c93de8e232d769350c0b2bef1393ecbe/data/facilities.json'];let data=null,lastError=null;for(const url of urls){try{const response=await fetch(url,{mode:'cors',cache:'force-cache'});if(!response.ok)throw new Error(`HTTP ${response.status}`);const parsed=await response.json();if(!Array.isArray(parsed))throw new Error('JSON形式が不正です');data=parsed;break;}catch(err){lastError=err;console.warn('NetSFC reference source failed:',url,err);}}if(!data)throw new Error(`NetSFC施設データを取得できません: ${lastError?.message||'unknown'}`);state.referenceData=data;
+const polygons=data.filter(f=>f.layer_type==='polygon'&&Array.isArray(f.coords)&&f.coords.length>=4);state.footprintCount=polygons.length;for(const f of polygons){const pts=f.coords.flatMap(([lat,lon])=>[lon,lat]);const positions=Cesium.Cartesian3.fromDegreesArray(pts);const line=state.viewer.entities.add({id:`netsfc-footprint-${f.id}`,name:f.name,polyline:{positions,width:2.5,material:Cesium.Color.fromCssColorString('#e9cf83').withAlpha(.96),clampToGround:true},properties:{facilityName:f.name,facilityType:'building_footprint',building:f.building||'',floor:f.floor||'',source:'NetSFC'}});state.footprintEntities.push(line);const ring=f.coords.slice(0,-1);const center=ring.reduce((a,p)=>({lat:a.lat+p[0]/ring.length,lon:a.lon+p[1]/ring.length}),{lat:0,lon:0});const label=state.viewer.entities.add({id:`netsfc-footprint-label-${f.id}`,name:f.name,position:Cesium.Cartesian3.fromDegrees(center.lon,center.lat),label:{text:f.name,font:'10px sans-serif',fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:2,style:Cesium.LabelStyle.FILL_AND_OUTLINE,showBackground:true,backgroundColor:new Cesium.Color(.02,.08,.1,.7),pixelOffset:new Cesium.Cartesian2(0,-9),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,650),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND},properties:{facilityName:f.name,facilityType:'building_footprint',building:f.building||'',floor:f.floor||'',source:'NetSFC'}});state.footprintEntities.push(label);}
+const visibleTypes=new Set(['aed','accessible_washroom','washroom','elevator','restaurants','water_fountain','vending_machine','Statue']);const pois=data.filter(f=>visibleTypes.has(f.layer_type)&&Array.isArray(f.coords)&&f.coords.length===2&&Number.isFinite(f.coords[0])&&Number.isFinite(f.coords[1]));state.poiCount=pois.length;for(const f of pois){const [lat,lon]=f.coords;const col=referenceStyle(f.layer_type);const ent=state.viewer.entities.add({id:`netsfc-poi-${f.id}`,name:f.name,position:Cesium.Cartesian3.fromDegrees(lon,lat),point:{pixelSize:f.layer_type==='aed'?12:8,color:col,outlineColor:Cesium.Color.BLACK,outlineWidth:1,heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:120},label:{text:f.name,font:'9px sans-serif',fillColor:Cesium.Color.WHITE,outlineColor:Cesium.Color.BLACK,outlineWidth:2,style:Cesium.LabelStyle.FILL_AND_OUTLINE,showBackground:true,backgroundColor:new Cesium.Color(.02,.08,.1,.72),pixelOffset:new Cesium.Cartesian2(0,-13),distanceDisplayCondition:new Cesium.DistanceDisplayCondition(0,260),heightReference:Cesium.HeightReference.CLAMP_TO_GROUND,disableDepthTestDistance:120},properties:{facilityName:f.name,facilityType:f.layer_type,building:f.building||'',floor:f.floor||'',source:'NetSFC'}});state.poiEntities.push(ent);}
+setReferenceLayerVisibility();return data;})();try{return await state.referencePromise;}catch(e){state.referencePromise=null;$('footprintState').textContent='取得失敗';$('poiState').textContent='取得失敗';console.warn('NetSFC reference data unavailable:',e);throw e;}}
+function setupUi(){$('startOverview').onclick=()=>{$('startOverlay').classList.add('hidden');focus(true);};$('startWalk').onclick=enterWalk;$('walkBtn').onclick=enterWalk;$('exitBtn').onclick=exitWalk;$('homeBtn').onclick=()=>{if(state.mode==='walk')exitWalk();focus(true);};$('mapBtn').onclick=()=>$('mapModal').classList.remove('hidden');$('placesBtn').onclick=()=>$('placesModal').classList.remove('hidden');$('helpBtn').onclick=()=>$('helpModal').classList.remove('hidden');document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).classList.add('hidden'));$('loadBtn').onclick=async()=>{showLoading('実データを再読込しています','配信サービスへ接続しています。');await loadData();hideLoading();};$('buildingToggle').onchange=async()=>{if($('buildingToggle').checked){try{(await loadBuildings()).show=true;}catch(e){status(e.message,'bad');}}else if(state.tileset)state.tileset.show=false;};$('terrainToggle').onchange=async()=>{if($('terrainToggle').checked){try{await loadTerrain();status('PLATEAU-Terrain初期化済み','ok');}catch(e){status(e.message,'bad');}}else{state.terrain=null;state.viewer.terrainProvider=new Cesium.EllipsoidTerrainProvider();$('terrainState').textContent='OFF';status('標高地形OFF。歩行開始は地形標高を取得できる場合に限ります。');}};$('standardToggle').onchange=()=>{const l=addStandard();l.show=$('standardToggle').checked;$('standardState').textContent=l.show?'表示':'OFF';};$('photoToggle').onchange=()=>{const l=addPhoto();l.show=$('photoToggle').checked;$('photoState').textContent=l.show?'表示':'OFF';};$('footprintToggle').onchange=async()=>{if(!state.referenceData){try{await loadCampusReference();}catch(e){toast('建物輪郭データを取得できませんでした。');return;}}setReferenceLayerVisibility();};$('poiToggle').onchange=async()=>{if(!state.referenceData){try{await loadCampusReference();}catch(e){toast('施設位置データを取得できませんでした。');return;}}setReferenceLayerVisibility();};}
+async function initialise(){if(!window.Cesium){status('CesiumJSを読み込めません。インターネット接続を確認してください。','bad');hideLoading();toast('3Dエンジンを読み込めません。ページを再読み込みしてください。',6000);return;}state.viewer=new Cesium.Viewer('cesiumContainer',{baseLayer:false,terrainProvider:new Cesium.EllipsoidTerrainProvider(),animation:false,timeline:false,fullscreenButton:false,vrButton:false,geocoder:false,homeButton:false,infoBox:false,sceneModePicker:false,selectionIndicator:false,navigationHelpButton:false,scene3DOnly:true,shouldAnimate:true,requestRenderMode:false,maximumRenderTimeChange:Infinity});const scene=state.viewer.scene;scene.globe.show=true;scene.globe.baseColor=Cesium.Color.fromCssColorString('#75936f');scene.globe.depthTestAgainstTerrain=true;scene.globe.enableLighting=false;scene.skyAtmosphere.show=true;scene.fog.enabled=false;state.viewer.resolutionScale=Math.min(window.devicePixelRatio||1,touch?1:1.35);state.viewer.scene.screenSpaceCameraController.minimumZoomDistance=8;state.viewer.scene.screenSpaceCameraController.maximumZoomDistance=100000;addStandard();addPhoto();addFacilities();setupInput();setupUi();focus(false);loadCampusReference().then(()=>status('SFC建物輪郭・施設参考データを取得しました。','ok')).catch(()=>{status('SFC参考データは未取得ですが、3D建物・地形・地図は利用できます。','bad');});state.viewer.scene.globe.tileLoadProgressEvent.addEventListener(n=>{if(n===0&&state.mode==='overview'){if($('standardToggle').checked)status('地図タイル待機完了。航空写真は任意で切り替えできます。','ok');}});const tasks=[];if($('terrainToggle').checked)tasks.push(loadTerrain());if($('buildingToggle').checked)tasks.push(loadBuildings());const result=await Promise.allSettled(tasks);const failed=result.some(x=>x.status==='rejected');hideLoading();status(failed?'一部のデータが取得できません。標準地図は表示を維持します。':'建物・地形の初期化が完了。地表タイルを読み込み中です。',failed?'bad':'ok');state.viewer.camera.flyTo({destination:Cesium.Cartesian3.fromDegrees(CONFIG.anchor.lon,CONFIG.anchor.lat,1050),orientation:{heading:Cesium.Math.toRadians(8),pitch:Cesium.Math.toRadians(-62),roll:0},duration:1.2});}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stopLoop();state.keys.clear();state.move={x:0,y:0};}else startLoop();});window.addEventListener('resize',()=>{if(!state.viewer)return;state.viewer.resize();state.viewer.resolutionScale=Math.min(window.devicePixelRatio||1,touch?1:1.35);});initialise().catch(e=>{console.error(e);hideLoading();status(e.message||'初期化エラー','bad');toast(e.message||'初期化エラー。再読み込みしてください。',6000);});
+})();
+</script>
 </body>
 </html>
